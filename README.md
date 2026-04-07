@@ -1,20 +1,31 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# ChatBot Tiếng Việt — Hỗ Trợ Khách Hàng
 
-# Run and deploy your AI Studio app
+## Cài đặt & Chạy
 
-This contains everything you need to run your app locally.
+```bash
+# Yêu cầu: Python 3.10+, numpy 
+# Chạy chatbot
+python3 chatbot.py
+```
+
+## Cách dùng
+- Gõ câu hỏi bình thường, có dấu hoặc không dấu đều được
+- Gõ `/debug <câu>` để xem điểm confidence từng intent
+- Gõ `exit` hoặc `thoát` để thoát
+
+## Cải tiến so với phiên bản cũ
+
+| Vấn đề cũ | Giải pháp mới |
+|-----------|---------------|
+| Bag-of-Words thô | TF-IDF + Cosine similarity |
+| Không chịu lỗi chính tả | Fuzzy matching (difflib) |
+| Không hiểu viết tắt | Alias map: "5tr" → "5 triệu", "đt" → "điện thoại"... |
+| Không bỏ dấu tiếng Việt | Unicode normalization tự động |
+| Threshold cứng 0.5 | Adaptive: HIGH(0.55)/MEDIUM(0.30)/fallback |
+| Không nhớ ngữ cảnh | Context queue (3 intent gần nhất) |
+| Gợi ý khi không hiểu | Top-3 suggestions có nhãn tiếng Việt |
+| Intent overlap | Jaccard specificity tie-breaking |
+
 
 View your app in AI Studio: https://ai.studio/apps/648fab9a-ab3f-48d6-88e3-1298bf74ea41
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
